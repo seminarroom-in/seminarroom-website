@@ -11,6 +11,7 @@ const routes = [
   "/for-institutions",
   "/for-students",
   "/for-experts",
+  "/careers",
   "/partners",
   "/success-stories",
   "/contact",

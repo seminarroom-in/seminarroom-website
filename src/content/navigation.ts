@@ -10,6 +10,7 @@ export const primaryNav = [
     ],
   },
   { label: "For Institutions", href: "/for-institutions" },
+  { label: "Career opportunities", href: "/careers" },
   { label: "Success Stories", href: "/success-stories" },
 ] as const;
 
@@ -24,6 +25,7 @@ export const footerNav = {
     { label: "For Institutions", href: "/for-institutions" },
     { label: "For Students", href: "/for-students" },
     { label: "For Industry Experts", href: "/for-experts" },
+    { label: "Career opportunities", href: "/careers" },
   ],
   company: [
     { label: "About Us", href: "/about" },

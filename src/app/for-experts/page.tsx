@@ -50,10 +50,11 @@ export default function ForExpertsPage() {
       </Section>
       <CtaBand
         title="Become an industry expert with Seminarroom"
+        description="Join the network, or apply directly to an open campus engagement."
         primaryHref="/contact?type=expert"
         primaryLabel="Apply to engage"
-        secondaryHref="/partners"
-        secondaryLabel="See partners"
+        secondaryHref="/careers"
+        secondaryLabel="View open engagements"
       />
     </>
   );

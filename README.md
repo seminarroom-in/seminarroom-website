@@ -25,8 +25,11 @@ npm run dev
 Copy `.env.example` to `.env.local` when ready:
 
 - `NEXT_PUBLIC_SITE_URL`
-- `NEXT_PUBLIC_APP_URL` (seminarroom-app link)
+- `NEXT_PUBLIC_APP_URL` (seminarroom-app / ops link)
+- `API_INTERNAL_ORIGIN` (Nest API for `/careers` opportunities; default `http://127.0.0.1:4000`)
 - `ENQUIRY_WEBHOOK_URL` (optional form delivery)
+
+Open trainer engagements sync from the ops API (`GET /api/v1/public/opportunities`). Applications post through this site’s `/api/opportunities/:id/apply` route into the same API.
 
 ## Scripts
 
