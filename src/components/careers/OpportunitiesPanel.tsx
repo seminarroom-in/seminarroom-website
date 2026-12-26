@@ -1,11 +1,19 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { OpportunityCard } from "@/components/careers/OpportunityCard";
+import { OpportunityFilters } from "@/components/careers/OpportunityFilters";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { formatOpportunityDate, type Opportunity } from "@/lib/opportunities";
+import {
+  filterOpportunities,
+  formatOpportunityDateRange,
+  formatOpportunityTimings,
+  noFilters,
+  opportunityTopic,
+  type Opportunity,
+} from "@/lib/opportunities";
 
 const fieldClass =
   "mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-base text-ink";
@@ -20,15 +28,18 @@ export function OpportunitiesPanel({ items, unavailable }: Props) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
+  const [filters, setFilters] = useState(noFilters);
+  const shown = filterOpportunities(items, filters);
 
   async function copy(item: Opportunity) {
     const details = [
       `Trainer opportunity: ${item.title}`,
       `${item.institution.name}${item.institution.location ? `, ${item.institution.location}` : ""}`,
-      `${formatOpportunityDate(item.startDate)} – ${formatOpportunityDate(item.endDate)}`,
+      formatOpportunityDateRange(item),
+      formatOpportunityTimings(item),
       item.trainingType,
       item.program,
-      item.workshopTopic,
+      opportunityTopic(item),
       `Apply: ${window.location.origin}/careers#${item.id}`,
     ]
       .filter(Boolean)
@@ -56,7 +67,8 @@ export function OpportunitiesPanel({ items, unavailable }: Props) {
           delete raw[`slot${n}Start`];
           delete raw[`slot${n}End`];
           return start && end
-            ? { startAt: new Date(start).toISOString(), endAt: new Date(end).toISOString() }
+            ? // The form asks for IST, so do not read the times in the visitor's own timezone.
+              { startAt: `${start}:00+05:30`, endAt: `${end}:00+05:30` }
             : null;
         })
         .filter(Boolean);
@@ -101,84 +113,29 @@ export function OpportunitiesPanel({ items, unavailable }: Props) {
           No trainer opportunities are open right now. Check back for the next engagement.
         </p>
       ) : (
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <li key={item.id}>
-              <Card
-                as="article"
-                id={item.id}
-                variant="elevated"
-                className="flex h-full scroll-mt-28 flex-col"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-700">
-                    Upcoming · trainer opportunity
-                  </span>
-                  <button
-                    type="button"
-                    title="Copy opportunity"
-                    aria-label={`Copy ${item.title} opportunity`}
-                    onClick={() => copy(item)}
-                    className="shrink-0 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-brand-700 transition hover:border-brand-700/30 hover:bg-brand-50"
-                  >
-                    {copied === item.id ? "Copied ✓" : "Copy"}
-                  </button>
-                </div>
-                <h3 className="mt-5 font-display text-display-sm font-bold text-brand-900">{item.title}</h3>
-                <p className="mt-2 text-sm text-ink-muted">
-                  {item.institution.name}
-                  {item.institution.location ? ` · ${item.institution.location}` : ""}
-                </p>
-                <dl className="mt-5 grid flex-1 grid-cols-2 gap-4 border-t border-border pt-5">
-                  <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">Dates</dt>
-                    <dd className="mt-1 text-sm text-ink">
-                      {formatOpportunityDate(item.startDate)} – {formatOpportunityDate(item.endDate)}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">Training</dt>
-                    <dd className="mt-1 text-sm text-ink">{item.trainingType}</dd>
-                  </div>
-                  {item.program ? (
-                    <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">Programme</dt>
-                      <dd className="mt-1 text-sm text-ink">{item.program}</dd>
-                    </div>
-                  ) : null}
-                  {item.workshopTopic ? (
-                    <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">Topic</dt>
-                      <dd className="mt-1 text-sm text-ink">{item.workshopTopic}</dd>
-                    </div>
-                  ) : null}
-                  {item.batches > 1 ? (
-                    <div>
-                      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">Batches</dt>
-                      <dd className="mt-1 text-sm text-ink">{item.batches}</dd>
-                    </div>
-                  ) : null}
-                  <div>
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-700">Trainers required</dt>
-                    <dd className="mt-1 text-sm text-ink">{item.trainersRequired}</dd>
-                  </div>
-                </dl>
-                <div className="mt-6">
-                  <Button
-                    type="button"
-                    showArrow
-                    onClick={() => {
-                      setSelected(item);
-                      setMessage("");
-                    }}
-                  >
-                    Apply as trainer
-                  </Button>
-                </div>
-              </Card>
-            </li>
-          ))}
-        </ul>
+        <>
+          <OpportunityFilters items={items} shown={shown.length} value={filters} onChange={setFilters} />
+          {shown.length === 0 ? (
+            <p className="mt-3 rounded-2xl border border-border bg-surface px-5 py-4 text-ink-muted">
+              No opportunities match these filters. Try a different search or clear the filters.
+            </p>
+          ) : null}
+          <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((item) => (
+              <li key={item.id} className="row-span-3 grid grid-rows-subgrid gap-0">
+                <OpportunityCard
+                  item={item}
+                  copied={copied === item.id}
+                  onCopy={() => copy(item)}
+                  onApply={() => {
+                    setSelected(item);
+                    setMessage("");
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       {selected ? (
@@ -204,9 +161,25 @@ export function OpportunitiesPanel({ items, unavailable }: Props) {
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-700">Trainer application</p>
             <h2 className="mt-2 font-display text-display-md font-bold text-brand-900">{selected.title}</h2>
             <p className="mt-2 text-sm text-ink-muted">
-              {selected.institution.name} · {formatOpportunityDate(selected.startDate)} –{" "}
-              {formatOpportunityDate(selected.endDate)}
+              {[selected.institution.name, selected.institution.location].filter(Boolean).join(", ")} ·{" "}
+              {formatOpportunityDateRange(selected)}
             </p>
+            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 rounded-xl bg-surface-2 px-4 py-3 text-sm">
+              {[
+                ["Topic", opportunityTopic(selected)],
+                ["Timings", formatOpportunityTimings(selected)],
+                ["Programme", [selected.program, selected.trainingType].filter(Boolean).join(" · ")],
+                ["Batches", selected.batches > 1 ? selected.batches : null],
+                ["Trainers required", selected.trainersRequired],
+              ]
+                .filter(([, value]) => value)
+                .map(([label, value]) => (
+                  <div key={label} className="contents">
+                    <dt className="text-ink-muted">{label}</dt>
+                    <dd className="min-w-0 text-ink">{value}</dd>
+                  </div>
+                ))}
+            </dl>
 
             <form onSubmit={submit} className="mt-6 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -282,7 +255,16 @@ export function OpportunitiesPanel({ items, unavailable }: Props) {
                 <label htmlFor="profileUrl" className="text-sm font-semibold">
                   LinkedIn or portfolio URL <span className="font-normal text-ink-soft">(optional)</span>
                 </label>
-                <input id="profileUrl" name="profileUrl" type="url" placeholder="https://" className={fieldClass} />
+                <input
+                  id="profileUrl"
+                  name="profileUrl"
+                  type="url"
+                  pattern="https://.*"
+                  title="Start the link with https://"
+                  maxLength={500}
+                  placeholder="https://"
+                  className={fieldClass}
+                />
               </div>
 
               <div>

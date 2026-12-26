@@ -24,10 +24,11 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
     });
-    const result = (await response.json().catch(() => ({}))) as { message?: string };
+    const result = (await response.json().catch(() => ({}))) as { message?: string | string[] };
     if (!response.ok) {
+      const message = Array.isArray(result.message) ? result.message.join(". ") : result.message;
       return Response.json(
-        { message: result.message || "Could not submit application" },
+        { message: message || "Could not submit application" },
         { status: [400, 409].includes(response.status) ? response.status : 503 },
       );
     }
