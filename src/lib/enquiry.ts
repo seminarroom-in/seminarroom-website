@@ -26,3 +26,40 @@ export const enquirySchema = z.object({
 });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;
+
+const enquiryTypeNames: Record<EnquiryInput["enquiryType"], string> = {
+  institution: "Institution",
+  student: "Student",
+  expert: "Industry expert",
+  corporate: "Corporate",
+  other: "Other",
+};
+
+const programNames: Record<NonNullable<EnquiryInput["program"]>, string | undefined> = {
+  iip: "Industry Inspiration Program",
+  crp: "Corporate Readiness Program",
+  ai: "AI Training for Placements",
+  unsure: undefined,
+};
+
+/**
+ * The body the ops API accepts at POST /api/v1/public/inquiries. It refuses unknown fields and needs a message, so the
+ * enquiry type and designation open the message, which also covers enquiries sent without one.
+ */
+export function toInquiry(data: EnquiryInput) {
+  const details = [
+    `Enquiry type: ${enquiryTypeNames[data.enquiryType]}.`,
+    data.designation && `Designation: ${data.designation}.`,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return {
+    name: data.name,
+    email: data.email,
+    phone: data.mobile,
+    organization: data.organisation,
+    interest: data.program && programNames[data.program],
+    message: `${details}\n\n${data.message || "No message was written."}`,
+  };
+}

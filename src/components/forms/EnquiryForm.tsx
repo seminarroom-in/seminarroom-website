@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo } from "react";
+import { startTransition, useActionState, useEffect, useMemo, useRef, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 
@@ -12,6 +12,19 @@ const fieldClass =
 export function EnquiryForm() {
   const params = useSearchParams();
   const [state, action, pending] = useActionState(submitEnquiry, initial);
+  const form = useRef<HTMLFormElement>(null);
+
+  // React empties a form after its action runs, even when the answer is an error. Sending it from here keeps what the
+  // visitor typed, so they can correct it or try again; it is cleared once the enquiry is saved.
+  function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    startTransition(() => action(data));
+  }
+
+  useEffect(() => {
+    if (state.ok) form.current?.reset();
+  }, [state]);
 
   const defaultType = useMemo(() => {
     const type = params.get("type");
@@ -28,7 +41,7 @@ export function EnquiryForm() {
   }, [params]);
 
   return (
-    <form action={action} className="space-y-5" noValidate>
+    <form ref={form} action={action} onSubmit={send} className="space-y-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="text-sm font-semibold">

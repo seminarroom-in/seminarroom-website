@@ -26,10 +26,12 @@ Copy `.env.example` to `.env.local` when ready:
 
 - `NEXT_PUBLIC_SITE_URL`
 - `NEXT_PUBLIC_APP_URL` (seminarroom-app / ops link)
-- `API_INTERNAL_ORIGIN` (Nest API for `/careers` opportunities; default `http://127.0.0.1:4000`). On Hostinger, set it to the ops app's public address, `https://app.seminarroom.in`.
-- `ENQUIRY_WEBHOOK_URL` (optional form delivery)
+- `API_INTERNAL_ORIGIN` (Nest API for `/careers` opportunities and the `/contact` enquiry form; default `http://127.0.0.1:4000`). On Hostinger, set it to the ops app's public address, `https://app.seminarroom.in`.
+- `ENQUIRY_WEBHOOK_URL` (optional; also sends a copy of each saved enquiry to this address)
 
 Open trainer engagements sync from the ops API (`GET /api/v1/public/opportunities`). A listing appears once staff publish it from the engagement’s Trainer scouting stage, and stays until the engagement ends or staff close applications. Applications post through this site’s `/api/opportunities/:id/apply` route into the same API.
+
+The `/contact` form saves to the ops API (`POST /api/v1/public/inquiries`), and staff see it on the app’s Enquiries screen. If the API cannot be reached, the visitor is told the enquiry was not sent.
 
 ## Scripts
 

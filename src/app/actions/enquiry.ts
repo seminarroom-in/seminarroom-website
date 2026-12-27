@@ -1,6 +1,7 @@
 "use server";
 
-import { enquirySchema } from "@/lib/enquiry";
+import { enquirySchema, toInquiry } from "@/lib/enquiry";
+import { apiInternalOrigin } from "@/lib/opportunities";
 
 export type EnquiryState = {
   ok: boolean;
@@ -39,26 +40,46 @@ export async function submitEnquiry(
     return { ok: true, message: "Thank you. We will get back to you shortly." };
   }
 
-  // MVP: log for Hostinger wiring. Replace with email/webhook via env.
-  console.info("[enquiry]", {
-    ...parsed.data,
-    receivedAt: new Date().toISOString(),
-  });
+  // Staff read these on the ops app's Enquiries screen. Say so when one is not saved, or it is lost without a trace.
+  try {
+    const response = await fetch(`${apiInternalOrigin()}/api/v1/public/inquiries`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(toInquiry(parsed.data)),
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) {
+      console.error("[enquiry] not saved, ops API answered", response.status);
+      return {
+        ok: false,
+        message:
+          response.status === 400
+            ? "Please check your details and try again."
+            : "We could not send your enquiry. Please try again in a few minutes.",
+      };
+    }
+  } catch (error) {
+    console.error("[enquiry] not saved, ops API unreachable", error);
+    return {
+      ok: false,
+      message: "We could not send your enquiry. Please try again in a few minutes.",
+    };
+  }
 
+  // Optional extra copy. The enquiry is already saved, so a failure here must not ask the visitor to send it again.
   const webhook = process.env.ENQUIRY_WEBHOOK_URL;
   if (webhook) {
     try {
-      await fetch(webhook, {
+      const response = await fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
+        signal: AbortSignal.timeout(5000),
       });
+      if (!response.ok) console.error("[enquiry] webhook answered", response.status);
     } catch (error) {
       console.error("[enquiry] webhook failed", error);
-      return {
-        ok: false,
-        message: "Something went wrong sending your enquiry. Please try again.",
-      };
     }
   }
 
