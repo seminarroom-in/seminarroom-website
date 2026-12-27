@@ -40,6 +40,10 @@ The `/contact` form saves to the ops API (`POST /api/v1/public/inquiries`), and 
 - `npm run start` — serve production build
 - `npm run lint` — ESLint
 
+## Checks on every push
+
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, the type check and build, then opens every page in the sitemap. Results are in the repository’s **Actions** tab.
+
 ## Notes
 
 - Public brand name is **Seminarroom** only (no Quantaskills UI).
