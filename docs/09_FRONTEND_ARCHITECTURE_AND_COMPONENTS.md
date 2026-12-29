@@ -7,7 +7,7 @@
 | Framework | **Next.js App Router** (TypeScript) | SEO, SSG, routing, Hostinger Node deploy |
 | Styling | Tailwind CSS + CSS variables (design tokens) | Speed + token control |
 | Content | `content/*.ts` or JSON modules | Simple updates; no custom CMS |
-| Forms | Server Action or Route Handler → email/webhook | No CRM |
+| Forms | Server Action → ops API (Enquiries screen), optional webhook | No CRM |
 | Hosting | Hostinger Node | Client decision; link seminarroom-app |
 | Analytics | GTM placeholder | Privacy page required |
 

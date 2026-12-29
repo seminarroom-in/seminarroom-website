@@ -1,0 +1,44 @@
+name: CI
+
+# Runs on every push to any branch. The result also shows on the pull request of that branch.
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces the run in progress.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, typecheck, build, pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck and build
+        run: npm run build
+      # The ops API is not running here, so this also proves the pages still open without it.
+      - name: Open the built pages
+        run: |
+          npm run start -- -p 3001 > site.log 2>&1 &
+          curl -fsS -o /dev/null --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:3001/
+          paths=$(curl -fsS http://127.0.0.1:3001/sitemap.xml | grep -oP '<loc>https?://[^/<]+\K/[^<]+')
+          for path in $paths; do
+            curl -fsS -o /dev/null -w "%{http_code} $path\n" "http://127.0.0.1:3001$path"
+          done
+      - name: Show the site log
+        if: failure()
+        run: cat site.log || true

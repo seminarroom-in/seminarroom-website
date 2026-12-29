@@ -18,7 +18,7 @@
 
 **Behaviour:** trim whitespace; disable submit while pending; success + failure messages; honeypot field; basic rate limit on server; never expose API keys in client.
 
-**Delivery (MVP):** Server Action logs + optional Resend/SMTP/webhook env vars. Store nothing beyond what the mail/webhook needs. No CRM UI.
+**Delivery:** Server Action saves the enquiry to the ops API (`POST /api/v1/public/inquiries`), where staff handle it on the Enquiries screen, with an optional webhook copy. This site stores and logs no enquiry details. No CRM UI.
 
 ---
 

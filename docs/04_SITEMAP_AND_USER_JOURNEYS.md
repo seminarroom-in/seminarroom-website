@@ -81,7 +81,7 @@ Required on all inner pages below Home (visual + schema).
 2. Scan stats → offerings → how it works → partners → faculty testimonial
 3. CTA: Book consultation / Partner With Us
 4. Contact form: role = Institution; program interest optional
-5. Success message; sales follow-up (email/webhook — not a CRM build)
+5. Success message; sales follow-up from the ops app’s Enquiries screen (not a CRM build)
 
 ### Students
 1. Enter via Home / For Students / AI program / social
