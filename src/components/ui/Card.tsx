@@ -31,7 +31,7 @@ export function Card({
     <Tag
       id={id}
       className={cn(
-        "relative rounded-2xl p-6 sm:p-8",
+        "relative rounded-2xl p-5 sm:p-6",
         variants[variant],
         interactive &&
           "group transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-brand-700/20 hover:shadow-elevated",

@@ -21,7 +21,7 @@ export function OpportunityFilters({ items, shown, value, onChange }: Props) {
   const active = Object.values(value).some((entry) => entry.trim());
 
   return (
-    <div role="search" aria-label="Filter trainer opportunities" className="mt-10">
+    <div role="search" aria-label="Filter trainer opportunities" className="mt-6">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
         <div className="relative col-span-2 sm:col-span-3 lg:col-span-1">
           <IconSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />

@@ -19,9 +19,9 @@ const variants = {
 };
 
 const sizes = {
-  sm: "py-12 sm:py-14",
-  md: "py-16 sm:py-20",
-  lg: "py-20 sm:py-28",
+  sm: "py-8 sm:py-10",
+  md: "py-10 sm:py-12",
+  lg: "py-12 sm:py-14",
 };
 
 export function Section({

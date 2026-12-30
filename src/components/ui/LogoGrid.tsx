@@ -9,7 +9,7 @@ type Props = {
 
 export function LogoGrid({
   logos,
-  columnsClassName = "grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
+  columnsClassName = "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5",
 }: Props) {
   return (
     <ul className={cn("grid gap-4", columnsClassName)}>

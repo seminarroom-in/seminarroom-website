@@ -36,7 +36,7 @@ export function ProgramOrbit({
       </ol>
 
       {/* Desktop: hub above, three equal spokes */}
-      <div className="relative mt-10 hidden lg:block">
+      <div className="relative mt-6 hidden lg:block">
         <svg
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-10 w-[72%] max-w-3xl -translate-x-1/2"

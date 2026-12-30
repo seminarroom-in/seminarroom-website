@@ -34,14 +34,14 @@ export function SectionHeading({
       ) : null}
       <Heading
         className={cn(
-          "mt-3 font-display font-bold text-brand-900 text-balance",
+          "mt-2 font-display font-bold text-brand-900 text-balance",
           as === "h1" ? "text-display-xl" : "text-display-lg",
         )}
       >
         {title}
       </Heading>
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg text-pretty">{description}</p>
+        <p className="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-base text-pretty">{description}</p>
       ) : null}
     </div>
   );

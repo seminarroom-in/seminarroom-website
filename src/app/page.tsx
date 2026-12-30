@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { LogoGrid } from "@/components/ui/LogoGrid";
+import { PartnerCarousel } from "@/components/ui/PartnerCarousel";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SpeakerCard } from "@/components/ui/SpeakerCard";
-import { IconArrow, IconCheck } from "@/components/ui/icons";
+import { IconArrow } from "@/components/ui/icons";
 import { EcosystemStack } from "@/components/infographics/EcosystemStack";
 import { InfographicFrame } from "@/components/infographics/InfographicFrame";
 import { ProcessSpine } from "@/components/infographics/ProcessSpine";
@@ -24,7 +24,7 @@ import { domains, processSteps, programs, whyUs } from "@/content/programs";
 import { site } from "@/content/site";
 import { speakers } from "@/content/speakers";
 import { impactStats } from "@/content/stats";
-import { successStories, testimonials } from "@/content/testimonials";
+import { testimonials } from "@/content/testimonials";
 
 export const metadata = createMetadata({
   title: "Industry–Academia Programs for Higher Education",
@@ -33,8 +33,10 @@ export const metadata = createMetadata({
 });
 
 const heroStats = impactStats.slice(0, 4);
-const featuredTestimonial = testimonials[0];
-const secondaryTestimonial = testimonials[1];
+const studentTestimonials = testimonials.filter((item) => item.type === "student");
+const facultyTestimonials = testimonials.filter((item) => item.type === "faculty");
+const featuredFaculty = facultyTestimonials[0];
+const secondaryFaculty = facultyTestimonials[1];
 
 export default function HomePage() {
   return (
@@ -73,7 +75,7 @@ export default function HomePage() {
               </Button>
             </div>
           </div>
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {heroStats.map((stat) => (
               <li
                 key={stat.label}
@@ -98,14 +100,14 @@ export default function HomePage() {
             description="Seminarroom connects higher education institutions with industry professionals who impart skills aligned with real workplace needs."
           />
         </Reveal>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
           {audiences.map((audience, index) => (
             <Reveal key={audience.href} delay={0.08 * index}>
               <Card interactive className="h-full">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                   0{index + 1}
                 </p>
-                <h3 className="mt-3 font-display text-display-sm font-bold text-brand-900">
+                <h3 className="mt-2 font-display text-lg font-bold text-brand-900">
                   {audience.title}
                 </h3>
                 <p className="mt-3 text-ink-muted">{audience.description}</p>
@@ -132,7 +134,7 @@ export default function HomePage() {
             description="Three flagship pathways—plus flexible delivery formats that fit academic calendars."
           />
         </Reveal>
-        <Reveal delay={0.1} className="mt-10">
+        <Reveal delay={0.1} className="mt-6">
           <ProgramOrbit programs={programs} />
         </Reveal>
       </Section>
@@ -146,7 +148,7 @@ export default function HomePage() {
             description={ecosystemCaption}
           />
         </Reveal>
-        <Reveal delay={0.1} className="mt-10">
+        <Reveal delay={0.1} className="mt-6">
           <InfographicFrame tone="tint">
             <EcosystemStack items={ecosystemSteps} />
           </InfographicFrame>
@@ -159,10 +161,10 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Delivery formats"
             title="Flexible formats for academic calendars"
-            description="Certificate, Workshop, Seminar, FDP, and Guest Lecture—without a maze of extra pages."
+            description="Certificate, Workshop, Seminar, FDP, Guest Lecture, Projects, and Professor of Practice—without a maze of extra pages."
           />
         </Reveal>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {formats.map((format, index) => (
             <Reveal key={format.id} delay={0.05 * index}>
               <Card className="h-full !p-5">
@@ -182,19 +184,19 @@ export default function HomePage() {
             title="From curriculum mapping to career readiness"
           />
         </Reveal>
-        <Reveal delay={0.1} className="mt-10">
+        <Reveal delay={0.1} className="mt-6">
           <ProcessSpine steps={processSteps} />
         </Reveal>
       </Section>
 
       {/* Why + Domains frame */}
       <Section variant="muted" size="lg">
-        <div className="grid gap-14 lg:grid-cols-2">
+        <div className="grid gap-8 lg:grid-cols-2">
           <div>
             <Reveal>
               <SectionHeading eyebrow="Why Seminarroom" title="Designed for academic reality" />
             </Reveal>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {whyUs.map((item, index) => {
                 const icon = featureIcons[index % featureIcons.length];
                 return (
@@ -215,7 +217,7 @@ export default function HomePage() {
             <Reveal>
               <SectionHeading eyebrow="Domains" title="Programs across academic streams" />
             </Reveal>
-            <Reveal delay={0.1} className="mt-8">
+            <Reveal delay={0.1} className="mt-5">
               <InfographicFrame tone="tint" className="!p-5 sm:!p-6">
                 <ul className="flex flex-wrap gap-2">
                   {domains.map((domain) => (
@@ -247,8 +249,8 @@ export default function HomePage() {
             description="A partial view of the campuses we work with."
           />
         </Reveal>
-        <Reveal delay={0.1} className="mt-10">
-          <LogoGrid logos={institutionPartners.slice(0, 12)} />
+        <Reveal delay={0.1} className="mt-6">
+          <PartnerCarousel logos={institutionPartners} />
         </Reveal>
         <p className="mt-4 text-sm text-ink-muted">{partnersDisclaimer}</p>
         <Button href="/partners" variant="tertiary" showArrow className="mt-6">
@@ -265,7 +267,7 @@ export default function HomePage() {
             description="Speakers listed here are previous guests and collaborators—not permanent faculty."
           />
         </Reveal>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {speakers
             .filter((s) => s.image)
             .slice(0, 8)
@@ -281,15 +283,16 @@ export default function HomePage() {
       <Section variant="canvas" size="lg">
         <div className="grid gap-10 lg:grid-cols-2">
           <Reveal>
-            <SectionHeading eyebrow="Success stories" title="Internship pathways facilitated" />
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {successStories.slice(0, 4).map((story) => (
-                <Card as="li" key={`${story.name}-${story.internship}`} className="!p-5">
-                  <p className="font-semibold text-brand-900">{story.name}</p>
-                  <p className="mt-2 text-sm text-ink-muted">{story.college}</p>
-                  <p className="mt-3 text-sm">
-                    <span className="font-semibold">Internship:</span> {story.internship}
+            <SectionHeading eyebrow="Students" title="What students say" />
+            <ul className="mt-5 space-y-3">
+              {studentTestimonials.map((item) => (
+                <Card as="li" key={item.name} className="!p-5">
+                  <p aria-hidden className="font-display text-3xl leading-none text-accent">
+                    “
                   </p>
+                  <blockquote className="mt-1 text-sm text-ink-muted text-pretty">{item.quote}</blockquote>
+                  <p className="mt-4 font-semibold text-brand-900">{item.name}</p>
+                  <p className="text-sm text-ink-muted">{item.role}</p>
                 </Card>
               ))}
             </ul>
@@ -299,33 +302,35 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <SectionHeading eyebrow="Testimonials" title="What campuses say" />
-            <Card variant="accent" className="mt-8">
-              {featuredTestimonial.image ? (
-                <div className="relative mb-5 h-16 w-16 overflow-hidden rounded-2xl bg-surface">
-                  <Image
-                    src={featuredTestimonial.image}
-                    alt={featuredTestimonial.name}
-                    fill
-                    sizes="64px"
-                    className="object-cover object-top"
-                  />
-                </div>
-              ) : null}
-              <blockquote className="text-lg text-brand-900 text-pretty">
-                “{featuredTestimonial.quote}”
-              </blockquote>
-              <p className="mt-5 font-semibold text-brand-900">{featuredTestimonial.name}</p>
-              <p className="text-sm text-ink-muted">{featuredTestimonial.role}</p>
-            </Card>
-            {secondaryTestimonial ? (
+            <SectionHeading eyebrow="Faculty" title="What campuses say" />
+            {featuredFaculty ? (
+              <Card variant="accent" className="mt-5">
+                {featuredFaculty.image ? (
+                  <div className="relative mb-5 h-16 w-16 overflow-hidden rounded-2xl bg-surface">
+                    <Image
+                      src={featuredFaculty.image}
+                      alt={featuredFaculty.name}
+                      fill
+                      sizes="64px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                ) : null}
+                <blockquote className="text-base text-brand-900 text-pretty">
+                  “{featuredFaculty.quote}”
+                </blockquote>
+                <p className="mt-5 font-semibold text-brand-900">{featuredFaculty.name}</p>
+                <p className="text-sm text-ink-muted">{featuredFaculty.role}</p>
+              </Card>
+            ) : null}
+            {secondaryFaculty ? (
               <Card className="mt-4 !p-5">
                 <div className="flex gap-4">
-                  {secondaryTestimonial.image ? (
+                  {secondaryFaculty.image ? (
                     <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-surface-2">
                       <Image
-                        src={secondaryTestimonial.image}
-                        alt={secondaryTestimonial.name}
+                        src={secondaryFaculty.image}
+                        alt={secondaryFaculty.name}
                         fill
                         sizes="56px"
                         className="object-cover object-top"
@@ -334,10 +339,10 @@ export default function HomePage() {
                   ) : null}
                   <div>
                     <blockquote className="text-sm text-ink text-pretty">
-                      “{secondaryTestimonial.quote.slice(0, 160)}…”
+                      “{secondaryFaculty.quote.slice(0, 160)}…”
                     </blockquote>
-                    <p className="mt-3 text-sm font-semibold">{secondaryTestimonial.name}</p>
-                    <p className="text-xs text-ink-muted">{secondaryTestimonial.role}</p>
+                    <p className="mt-3 text-sm font-semibold">{secondaryFaculty.name}</p>
+                    <p className="text-xs text-ink-muted">{secondaryFaculty.role}</p>
                   </div>
                 </div>
               </Card>

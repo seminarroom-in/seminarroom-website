@@ -17,7 +17,7 @@ export function ImpactStats({
   return (
     <Section variant="muted" size="md">
       {showHeading ? <SectionHeading eyebrow={eyebrow} title={title} /> : null}
-      <Reveal className={cn(showHeading && "mt-10")}>
+      <Reveal className={cn(showHeading && "mt-6")}>
         <MetricGlance stats={impactStats} tone="tint" />
       </Reveal>
     </Section>

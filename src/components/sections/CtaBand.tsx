@@ -20,7 +20,7 @@ export function CtaBand({
 }: Props) {
   return (
     <Section variant="canvas" size="md">
-      <div className="surface-grain relative overflow-hidden rounded-3xl bg-brand-900 px-6 py-14 text-center text-white shadow-elevated sm:px-12 sm:py-16">
+      <div className="surface-grain relative overflow-hidden rounded-3xl bg-brand-900 px-6 py-10 text-center text-white shadow-elevated sm:px-10 sm:py-12">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-mesh opacity-80" />
         <div
           aria-hidden
@@ -36,18 +36,18 @@ export function CtaBand({
             <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
             Ready when you are
           </span>
-          <h2 className="mt-5 font-display text-display-lg font-bold text-white text-balance sm:text-display-xl">
+          <h2 className="mt-4 font-display text-display-md font-bold text-white text-balance sm:text-display-lg">
             {title}
           </h2>
           {description ? (
-            <p className="mx-auto mt-5 max-w-2xl text-base text-white/80 sm:text-lg text-pretty">{description}</p>
+            <p className="mx-auto mt-3 max-w-2xl text-sm text-white/80 sm:text-base text-pretty">{description}</p>
           ) : null}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button href={primaryHref} size="lg" variant="primary" showArrow>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Button href={primaryHref} variant="primary" showArrow>
               {primaryLabel}
             </Button>
             {secondaryHref ? (
-              <Button href={secondaryHref} size="lg" variant="light">
+              <Button href={secondaryHref} variant="light">
                 {secondaryLabel}
               </Button>
             ) : null}

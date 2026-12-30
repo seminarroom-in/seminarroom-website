@@ -16,9 +16,9 @@ export function PageHeader({ crumbs, eyebrow, title, description, actions }: Pro
   return (
     <div className="border-b border-border bg-gradient-to-b from-accent-soft/40 via-canvas to-canvas">
       <Breadcrumbs items={crumbs} />
-      <div className="container-site pb-12 pt-6 md:pb-16">
+      <div className="container-site pb-8 pt-4 md:pb-10">
         <SectionHeading as="h1" eyebrow={eyebrow} title={title} description={description} />
-        {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+        {actions ? <div className="mt-5 flex flex-wrap gap-3">{actions}</div> : null}
       </div>
     </div>
   );

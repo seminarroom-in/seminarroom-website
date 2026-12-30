@@ -36,7 +36,7 @@ export default function PartnersPage() {
         </div>
         <SectionHeading className="mt-14" title="Corporate associations" />
         <div className="mt-8">
-          <LogoGrid logos={corporatePartners} columnsClassName="grid-cols-2 md:grid-cols-4" />
+          <LogoGrid logos={corporatePartners} columnsClassName="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5" />
         </div>
         <p className="mt-6 text-sm text-ink-muted">{partnersDisclaimer}</p>
       </Section>

@@ -23,7 +23,7 @@ export default function ProgramsPage() {
         crumbs={[{ label: "Programs" }]}
         eyebrow="Our programs"
         title="Industry-aligned learning for campuses and careers"
-        description="Choose the pathway that fits your academic goals—then deliver it through Certificate, Workshop, Seminar, FDP, or Guest Lecture formats."
+        description="Choose the pathway that fits your academic goals—then deliver it through Certificate, Workshop, Seminar, FDP, Guest Lecture, Projects, or Professor of Practice formats."
       />
 
       <Section variant="muted" size="lg">
@@ -31,7 +31,7 @@ export default function ProgramsPage() {
           title="Three flagship pathways"
           description="Explore each program for curriculum fit, delivery model, and outcomes."
         />
-        <div className="mt-10">
+        <div className="mt-6">
           <ProgramOrbit programs={programs} />
         </div>
       </Section>
@@ -41,7 +41,7 @@ export default function ProgramsPage() {
           title="Delivery formats"
           description="Available across programs—no separate landing pages required."
         />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {formats.map((format) => (
             <Card key={format.id} className="!p-5">
               <p className="font-semibold text-brand-900">{format.label}</p>

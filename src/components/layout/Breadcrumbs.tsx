@@ -4,7 +4,7 @@ type Crumb = { label: string; href?: string };
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="container-site pt-6">
+    <nav aria-label="Breadcrumb" className="container-site pt-4">
       <ol className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
         <li>
           <Link href="/" className="hover:text-brand-700 hover:underline">

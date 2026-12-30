@@ -18,7 +18,7 @@ export const metadata = createMetadata({
 const benefits = [
   "Industry engagement mapped to academic requirements",
   "Expert-led sessions and multi-level readiness courses",
-  "Flexible formats: Certificate, Workshop, Seminar, FDP, Guest Lecture",
+  "Flexible formats: Certificate, Workshop, Seminar, FDP, Guest Lecture, Projects, Professor of Practice",
   "Support for student employability and placement-oriented AI training",
   "Feedback loops and documentation that support institutional reporting",
 ];

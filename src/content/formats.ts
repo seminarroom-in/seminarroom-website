@@ -29,4 +29,16 @@ export const formats = [
     definition:
       "Industry practitioner sessions hosted for institutional cohorts.",
   },
+  {
+    id: "projects",
+    label: "Projects",
+    definition:
+      "Applied student projects built around industry problem statements, tools, and practitioner feedback.",
+  },
+  {
+    id: "professor-of-practice",
+    label: "Professor of Practice",
+    definition:
+      "Industry professionals who teach, mentor, and bring workplace practice into the classroom.",
+  },
 ] as const;

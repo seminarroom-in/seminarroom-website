@@ -39,23 +39,23 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "The Full Stack Development course was clearly presented, the class was very lively and the concepts were made easy to understand by our excellent instructors.",
-    name: "Srushty Y S",
-    role: "Dhanwantari Group of Institutions",
+      "I am grateful for the 30-hour Value added course; the insights and skills acquired have significantly advanced our professional development. The trainer's instruction has been instrumental in our growth.",
+    name: "Vinoshini",
+    role: "M S Ramaiah University of Applied Sciences",
     type: "student",
   },
   {
     quote:
-      "The trainers were outstanding. It was a good opportunity to learn about the significance of Digital marketing. LinkedIn profile optimization and resume building were very helpful.",
+      "The trainers were outstanding. It was a good opportunity to learn about the significance of Digital marketing in the modern world. LinkedIn profile optimization and resume building were very helpful.",
     name: "Sangipogu Justus Benarji",
     role: "Soundarya Institute of Management & Sciences",
     type: "student",
   },
   {
     quote:
-      "I am grateful for the 30-hour Value added course; the insights and skills acquired have significantly advanced our professional development.",
-    name: "Vinoshini",
-    role: "M S Ramaiah University of Applied Sciences",
+      "The Full Stack Development course was clearly presented, the class was very lively and the concepts were made easy to understand by our excellent instructors. I would like to take up many such courses from Seminarroom.",
+    name: "Srushty Y S",
+    role: "Dhanwantari Group of Institutions",
     type: "student",
   },
 ];

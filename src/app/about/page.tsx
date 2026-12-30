@@ -31,7 +31,7 @@ export default function AboutPage() {
 
       <Section variant="canvas" size="lg">
         <SectionHeading title="Our ecosystem" description={ecosystemCaption} />
-        <InfographicFrame tone="tint" className="mt-10">
+        <InfographicFrame tone="tint" className="mt-6">
           <EcosystemStack items={ecosystemSteps} />
         </InfographicFrame>
       </Section>
@@ -41,7 +41,7 @@ export default function AboutPage() {
           title="Our approach"
           description="A practical operating model for industry–academia engagement."
         />
-        <div className="mt-10">
+        <div className="mt-6">
           <ProcessSpine steps={processSteps} />
         </div>
       </Section>
