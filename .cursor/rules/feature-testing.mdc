@@ -1,0 +1,17 @@
+---
+description: Website work uses the Seminarroom testing agent and Development IDs in seminarroom-app.
+alwaysApply: true
+---
+
+# Feature testing gate
+
+This marketing site is tested with the operations app. The testing agent, Development ID registry, and scenario catalogs live in the sibling `seminarroom-app` repository.
+
+When you change product behavior here:
+
+1. Issue a Development ID in `seminarroom-app` using `Website` hubs from `seminarroom-app/docs/dev-ids/hubs.md`
+2. Follow `seminarroom-app/.cursor/skills/dev-id/SKILL.md` and `seminarroom-app/.cursor/skills/feature-testing/SKILL.md`
+3. Career/opportunity flows also have a live feature spec in `seminarroom-app/apps/api/test/features/opportunities/`
+4. Report done with **Development ID** on the first line
+
+When the user gives a Development ID, look it up in `seminarroom-app` with `node scripts/dev-id.mjs lookup "…"` and test that record only.

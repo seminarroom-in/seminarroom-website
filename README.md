@@ -20,6 +20,8 @@ npm install
 npm run dev
 ```
 
+Local dev serves at [http://localhost:3501](http://localhost:3501). Run the ops API from `seminarroom-app` on port 4000 so `/careers` can load opportunities.
+
 ## Environment
 
 Copy `.env.example` to `.env.local` when ready:
@@ -40,9 +42,15 @@ The `/contact` form saves to the ops API (`POST /api/v1/public/inquiries`), and 
 - `npm run start` — serve production build
 - `npm run lint` — ESLint
 
+<<<<<<< Updated upstream
 ## Checks on every push
 
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, the type check and build, then opens every page in the sitemap. Results are in the repository’s **Actions** tab.
+=======
+## Testing
+
+Finished website work gets a Development ID from the `seminarroom-app` registry (for example `Website - Careers - 001`). Give that ID to the testing agent. Career and opportunity flows are covered by the live feature spec in `seminarroom-app`.
+>>>>>>> Stashed changes
 
 ## Notes
 

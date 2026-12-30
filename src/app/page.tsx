@@ -47,95 +47,45 @@ export default function HomePage() {
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-900/88 via-brand-900/72 to-brand-700/45" />
-        <div aria-hidden className="absolute inset-0 bg-mesh opacity-70" />
-        <div aria-hidden className="absolute inset-0 bg-grid-fade opacity-40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-900/70 via-brand-900/45 to-brand-900/20" />
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-canvas"
+          className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-canvas"
         />
 
-        <div className="container-site relative grid min-h-[82vh] items-center gap-10 py-20 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-              <span aria-hidden className="h-px w-6 bg-accent" />
-              Seminarroom
-            </p>
-            <h1 className="mt-4 max-w-2xl font-display text-display-2xl font-bold text-white text-balance">
-              Bridging industry and academia for limitless student futures
+        <div className="container-site relative flex min-h-[68vh] flex-col justify-end py-16 md:min-h-[72vh] md:py-20">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Seminarroom</p>
+            <h1 className="mt-3 font-display text-display-lg font-bold text-white text-balance md:text-display-xl">
+              Industry into every classroom
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/90 text-pretty">
-              Curriculum-mapped industry exposure, corporate readiness programs, and AI training for
-              placements—delivered with a network of practitioners institutions trust.
+            <p className="mt-3 max-w-md text-sm text-white/85 md:text-base">
+              Programs that prepare freshers for the workplace.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/contact?type=institution" size="lg" variant="primary" showArrow>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button href="/contact?type=institution" variant="primary" showArrow>
                 Partner With Us
               </Button>
-              <Button href="/programs" size="lg" variant="light">
+              <Button href="/programs" variant="light">
                 Explore Programs
               </Button>
             </div>
-            <ul className="mt-8 space-y-2 text-sm text-white/90 lg:hidden">
-              <li className="flex items-start gap-2">
-                <IconCheck className="mt-0.5 h-4 w-4 text-accent" />
-                Industry-aligned education for campuses
-              </li>
-              <li className="flex items-start gap-2">
-                <IconCheck className="mt-0.5 h-4 w-4 text-accent" />
-                Expert-led sessions and skill programs
-              </li>
-              <li className="flex items-start gap-2">
-                <IconCheck className="mt-0.5 h-4 w-4 text-accent" />
-                Placement-oriented AI training support
-              </li>
-            </ul>
-            <div className="mt-8 grid grid-cols-2 gap-3 lg:hidden">
-              {heroStats.map((stat) => (
-                <div key={stat.label} className="glass-card rounded-2xl px-3 py-3">
-                  <p className="font-display text-lg font-bold text-brand-900">{stat.value}</p>
-                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
-
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="glass-card relative overflow-hidden rounded-3xl p-7 shadow-elevated">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Our promise</p>
-              <p className="mt-3 font-display text-display-sm font-bold text-brand-900 text-balance">
-                {site.tagline}
-              </p>
-              <ul className="mt-6 space-y-3 text-sm text-ink-muted">
-                <li className="flex gap-2">
-                  <IconCheck className="mt-0.5 h-4 w-4 text-brand-700" />
-                  Industry-aligned education for campuses
-                </li>
-                <li className="flex gap-2">
-                  <IconCheck className="mt-0.5 h-4 w-4 text-brand-700" />
-                  Expert-led sessions and skill programs
-                </li>
-                <li className="flex gap-2">
-                  <IconCheck className="mt-0.5 h-4 w-4 text-brand-700" />
-                  Placement-oriented AI training support
-                </li>
-              </ul>
-              <div className="mt-7 grid grid-cols-2 gap-3">
-                {heroStats.map((stat) => (
-                  <div key={stat.label} className="rounded-2xl border border-border bg-surface/80 px-3 py-3">
-                    <p className="font-display text-xl font-bold text-brand-700">{stat.value}</p>
-                    <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {heroStats.map((stat) => (
+              <li
+                key={stat.label}
+                className="rounded-2xl border border-white/15 bg-white/10 px-3 py-3 backdrop-blur-sm"
+              >
+                <p className="font-display text-lg font-bold text-white md:text-xl">{stat.value}</p>
+                <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70">
+                  {stat.label}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
