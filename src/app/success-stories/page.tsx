@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { InternshipStoryCard } from "@/components/stories/InternshipStoryCard";
 import { StoryJumpNav } from "@/components/stories/StoryJumpNav";
+import { BrandBanner } from "@/components/ui/BrandBanner";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
@@ -31,67 +31,18 @@ function initials(name: string) {
     .join("");
 }
 
-const campusCount = new Set(successStories.map((story) => story.college.split("(")[0].trim())).size;
-const companyCount = new Set(successStories.map((story) => story.internship)).size;
-
 export default function SuccessStoriesPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden text-white">
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-br from-brand-950 via-brand-800 to-brand-600"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-4 top-10 h-40 w-40 rounded-full border border-accent/25"
-        />
-        <div className="relative">
-          <Breadcrumbs items={[{ label: "Success Stories" }]} tone="light" />
-          <div className="container-site pb-12 pt-2 md:pb-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Success stories</p>
-            <h1 className="mt-3 max-w-3xl font-display text-display-xl font-bold text-white text-balance">
-              Student success stories
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm text-white/85 sm:text-base">
-              Seminarroom has facilitated internship opportunities for these students across diverse companies.
-            </p>
-            <div className="mt-6">
-              <StoryJumpNav tone="hero" />
-            </div>
-            <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[
-                { value: `${successStories.length}`, label: "Internships" },
-                { value: `${campusCount}`, label: "Campuses" },
-                { value: `${companyCount}`, label: "Companies" },
-                { value: `${facultyTestimonials.length}`, label: "Faculty voices" },
-              ].map((stat) => (
-                <li
-                  key={stat.label}
-                  className="rounded-2xl border border-white/15 bg-white/10 px-3 py-3 backdrop-blur-sm"
-                >
-                  <p className="font-display text-lg font-bold text-white md:text-xl">{stat.value}</p>
-                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/70">
-                    {stat.label}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <BrandBanner
+        crumbs={[{ label: "Success Stories" }]}
+        eyebrow="Success stories"
+        title="Student success stories"
+        description="Seminarroom has facilitated internship opportunities for these students across diverse companies."
+        actions={<StoryJumpNav />}
+      />
 
-      <div className="sticky top-16 z-40 border-b border-border bg-canvas/90 py-3 backdrop-blur-md md:top-[4.5rem]">
-        <div className="container-site">
-          <StoryJumpNav tone="bar" />
-        </div>
-      </div>
-
-      <Section id="internships" variant="surface" size="lg" className="scroll-mt-32">
+      <Section id="internships" variant="surface" size="lg" className="scroll-mt-28">
         <Reveal>
           <SectionHeading
             eyebrow="Internships"
@@ -117,7 +68,7 @@ export default function SuccessStoriesPage() {
         </ul>
       </Section>
 
-      <Section id="student-voices" variant="muted" size="lg" className="scroll-mt-32">
+      <Section id="student-voices" variant="muted" size="lg" className="scroll-mt-28">
         <Reveal>
           <SectionHeading
             eyebrow="Student voices"
@@ -152,7 +103,7 @@ export default function SuccessStoriesPage() {
         </ul>
       </Section>
 
-      <Section id="faculty-voices" variant="tint" size="lg" className="scroll-mt-32">
+      <Section id="faculty-voices" variant="tint" size="lg" className="scroll-mt-28">
         <Reveal>
           <SectionHeading
             eyebrow="Faculty voices"

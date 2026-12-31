@@ -9,7 +9,7 @@ const items = [
   { id: "faculty-voices", label: "Faculty voices" },
 ] as const;
 
-export function StoryJumpNav({ tone = "hero" }: { tone?: "hero" | "bar" }) {
+export function StoryJumpNav() {
   const [active, setActive] = useState<string>(items[0].id);
 
   useEffect(() => {
@@ -33,12 +33,7 @@ export function StoryJumpNav({ tone = "hero" }: { tone?: "hero" | "bar" }) {
 
   return (
     <nav aria-label="Success story sections">
-      <ul
-        className={cn(
-          "flex flex-wrap gap-2",
-          tone === "bar" && "justify-center sm:justify-start",
-        )}
-      >
+      <ul className="flex flex-wrap gap-2">
         {items.map((item) => {
           const isActive = active === item.id;
           return (
@@ -47,14 +42,9 @@ export function StoryJumpNav({ tone = "hero" }: { tone?: "hero" | "bar" }) {
                 href={`#${item.id}`}
                 className={cn(
                   "inline-flex rounded-full px-4 py-2 text-sm font-semibold no-underline transition-all duration-300 ease-smooth",
-                  tone === "hero" &&
-                    (isActive
-                      ? "bg-accent text-ink shadow-accent"
-                      : "border border-white/20 bg-white/10 text-white hover:bg-white/20"),
-                  tone === "bar" &&
-                    (isActive
-                      ? "bg-brand-800 text-white shadow-soft"
-                      : "border border-border bg-surface text-brand-900 hover:border-brand-700/30"),
+                  isActive
+                    ? "bg-accent text-ink shadow-accent"
+                    : "border border-white/20 bg-white/10 text-white hover:bg-white/20",
                 )}
               >
                 {item.label}
