@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { BrandBanner } from "@/components/ui/BrandBanner";
 import { Card } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { EcosystemStack } from "@/components/infographics/EcosystemStack";
@@ -24,7 +24,7 @@ export const metadata = createMetadata({
 export default function AboutPage() {
   return (
     <>
-      <BrandBanner
+      <PageHeader
         crumbs={[{ label: "About Us" }]}
         eyebrow="About Seminarroom"
         title="Igniting student aspirations for limitless futures"

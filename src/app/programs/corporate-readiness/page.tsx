@@ -55,7 +55,7 @@ export default function CrpPage() {
             <Button href="/contact?type=institution&program=crp" showArrow>
               Enquire about CRP
             </Button>
-            <Button href="/programs" variant="secondary">
+            <Button href="/programs" variant="light">
               All programs
             </Button>
           </>

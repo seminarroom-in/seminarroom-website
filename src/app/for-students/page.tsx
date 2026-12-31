@@ -26,7 +26,7 @@ export default function ForStudentsPage() {
             <Button href="/programs/ai-training-for-placements" showArrow>
               AI Training for Placements
             </Button>
-            <Button href="/success-stories" variant="secondary">
+            <Button href="/success-stories" variant="light">
               Success stories
             </Button>
           </>

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { InternshipStoryCard } from "@/components/stories/InternshipStoryCard";
 import { StoryJumpNav } from "@/components/stories/StoryJumpNav";
-import { BrandBanner } from "@/components/ui/BrandBanner";
 import { Button } from "@/components/ui/Button";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -34,7 +34,7 @@ function initials(name: string) {
 export default function SuccessStoriesPage() {
   return (
     <>
-      <BrandBanner
+      <PageHeader
         crumbs={[{ label: "Success Stories" }]}
         eyebrow="Success stories"
         title="Student success stories"

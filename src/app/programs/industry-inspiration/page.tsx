@@ -34,7 +34,7 @@ export default function IipPage() {
             <Button href="/contact?type=institution&program=iip" showArrow>
               Enquire about IIP
             </Button>
-            <Button href="/for-institutions" variant="secondary">
+            <Button href="/for-institutions" variant="light">
               For institutions
             </Button>
           </>

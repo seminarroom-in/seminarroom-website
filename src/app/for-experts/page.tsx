@@ -36,7 +36,7 @@ export default function ForExpertsPage() {
       <Section variant="muted" size="lg">
         <SectionHeading
           title="Previous speakers"
-          description="A sample of industry professionals who have engaged through Seminarroom—not permanent faculty."
+          description="A sample of industry professionals who have engaged through Seminarroom."
         />
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {speakers

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Crumb = { label: string; href?: string };
 
@@ -14,12 +13,36 @@ type Props = {
 
 export function PageHeader({ crumbs, eyebrow, title, description, actions }: Props) {
   return (
-    <div className="border-b border-border bg-gradient-to-b from-accent-soft/40 via-canvas to-canvas">
-      <Breadcrumbs items={crumbs} />
-      <div className="container-site pb-8 pt-4 md:pb-10">
-        <SectionHeading as="h1" eyebrow={eyebrow} title={title} description={description} />
-        {actions ? <div className="mt-5 flex flex-wrap gap-3">{actions}</div> : null}
+    <section className="relative isolate overflow-hidden text-white">
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-br from-brand-950 via-brand-800 to-brand-600"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-4 top-10 h-40 w-40 rounded-full border border-accent/25"
+      />
+      <div className="relative">
+        <Breadcrumbs items={crumbs} tone="light" />
+        <div className="container-site pb-12 pt-2 md:pb-14">
+          {eyebrow ? (
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
+          ) : null}
+          <h1
+            className={`max-w-3xl font-display text-display-xl font-bold text-white text-balance ${eyebrow ? "mt-3" : "mt-1"}`}
+          >
+            {title}
+          </h1>
+          {description ? (
+            <div className="mt-3 max-w-2xl text-sm text-white/85 sm:text-base">{description}</div>
+          ) : null}
+          {actions ? <div className="mt-6 flex flex-wrap gap-3">{actions}</div> : null}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

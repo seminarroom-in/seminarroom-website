@@ -62,7 +62,7 @@ export default function AiTrainingPage() {
             <Button href="/contact?type=student&program=ai" showArrow>
               Enquire as a student
             </Button>
-            <Button href="/contact?type=institution&program=ai" variant="secondary">
+            <Button href="/contact?type=institution&program=ai" variant="light">
               Bring this to campus
             </Button>
           </>
