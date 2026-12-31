@@ -60,12 +60,57 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const successStories = [
-  { name: "Abhay Sinha", college: "Reva University (BBA)", internship: "3CANS" },
-  { name: "Genal", college: "Soundarya Institute of Management (MBA)", internship: "Digitosis" },
-  { name: "Yashas", college: "Soundarya Institute of Management (MBA)", internship: "Rego" },
-  { name: "Lokesh Agarwal", college: "Manipal University, Jaipur", internship: "Blox.xyz" },
-  { name: "Chinmayi E", college: "Nagarjuna Degree College (B.Com)", internship: "WLDD" },
-  { name: "Jerin Roy", college: "Reva University (BBA)", internship: "3CANS" },
-  { name: "Harshith P", college: "Soundarya Institute of Management (MBA)", internship: "Digitosis" },
-] as const;
+export type SuccessStory = {
+  name: string;
+  college: string;
+  internship: string;
+  image: string;
+};
+
+export const successStories: SuccessStory[] = [
+  {
+    name: "Genal",
+    college: "Soundarya Institute of Management (MBA)",
+    internship: "Digitosis",
+    image: "/students/genal.webp",
+  },
+  {
+    name: "Abhay Sinha",
+    college: "Reva University (BBA 1st Sem)",
+    internship: "3CANS",
+    image: "/students/abhay-sinha.webp",
+  },
+  {
+    name: "Lokesh Agarwal",
+    college: "Manipal University, Jaipur",
+    internship: "Blox.xyz",
+    image: "/students/lokesh-agarwal.webp",
+  },
+  {
+    name: "Yashas",
+    college: "Soundarya Institute of Management (MBA)",
+    internship: "Rego",
+    image: "/students/yashas.webp",
+  },
+  {
+    name: "Harshith P",
+    college: "Soundarya Institute of Management (MBA)",
+    internship: "Digitosis",
+    image: "/students/harshith-p.webp",
+  },
+  {
+    name: "Chinmayi E",
+    college: "Nagarjuna Degree College (B.Com 6th Sem)",
+    internship: "WLDD",
+    image: "/students/chinmayi-e.webp",
+  },
+  {
+    name: "Jerin Roy",
+    college: "Reva University (BBA 1st Sem)",
+    internship: "3CANS",
+    image: "/students/jerin-roy.webp",
+  },
+];
+
+export const studentTestimonials = testimonials.filter((item) => item.type === "student");
+export const facultyTestimonials = testimonials.filter((item) => item.type === "faculty");
